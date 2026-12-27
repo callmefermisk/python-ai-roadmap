@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نقشه راه جامع ۹ ماهه مهندسی بک‌اند پایتون (Django + FastAPI + AI/LLM)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --bg-elev: #ffffff;
+    --bg-soft: #eef2f8;
+    --text: #162032;
+    --text-muted: #55657d;
+    --border: #d9e2ef;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #e0ecff;
+    --emerald: #059669;
+    --emerald-soft: #d1fae5;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --rose: #e11d48;
+    --rose-soft: #ffe4e6;
+    --teal: #0d9488;
+    --teal-soft: #ccfbf1;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --hero-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #065f46 100%);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-elev: #111a2e;
+    --bg-soft: #18233c;
+    --text: #e6edf7;
+    --text-muted: #98a9c3;
+    --border: #253453;
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+    --primary-soft: rgba(59, 130, 246, 0.18);
+    --emerald: #34d399;
+    --emerald-soft: rgba(16, 185, 129, 0.18);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.18);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.2);
+    --rose: #fb7185;
+    --rose-soft: rgba(244, 63, 94, 0.18);
+    --teal: #2dd4bf;
+    --teal-soft: rgba(20, 184, 166, 0.18);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+    --hero-grad: linear-gradient(135deg, #060b16 0%, #172554 55%, #064e3b 100%);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 14.5px;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .ltr, code {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: 'Vazirmatn', 'Segoe UI', Consolas, monospace;
+  }
+
+  code {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 0 6px;
+    border-radius: 5px;
+    font-size: 0.87em;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 18px 64px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--hero-grad);
+    color: #fff;
+    padding: 36px 20px 30px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid rgba(52, 211, 153, 0.55);
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  .hero-sub {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.98rem;
+    max-width: 780px;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .hero-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(4px);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: #fff;
+    font-weight: 500;
+  }
+  .hero-badge.accent {
+    background: rgba(16, 185, 129, 0.26);
+    border-color: rgba(52, 211, 153, 0.55);
+  }
+
+  /* DASHBOARD */
+  .dashboard {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 18px;
+    position: sticky;
+    top: 8px;
+    z-index: 40;
+  }
+  .dash-top {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .stat-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); }
+  .stat-value { font-size: 1.18rem; font-weight: 800; color: var(--text); }
+  .stat-value.emerald { color: var(--emerald); }
+  .stat-value.primary { color: var(--primary); }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 12px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb 0%, #10b981 100%);
+    transition: width 0.3s ease;
+    border-radius: 999px;
+  }
+  .progress-pct {
+    min-width: 52px;
+    text-align: left;
+    font-weight: 800;
+    color: var(--emerald);
+    font-size: 0.98rem;
+  }
+
+  .dash-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pace-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .pace-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    transition: all 0.15s ease;
+  }
+  .pace-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .pace-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .pace-estimate {
+    font-weight: 700;
+    color: var(--text);
+    background: var(--emerald-soft);
+    border: 1px solid rgba(5, 150, 105, 0.25);
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+  }
+
+  .action-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); background: var(--bg-soft); }
+  .btn.danger:hover { border-color: var(--rose); color: var(--rose); background: var(--rose-soft); }
+
+  /* COLLAPSIBLE PANELS */
+  details.info-panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  details.info-panel > summary {
+    padding: 13px 18px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-elev);
+    user-select: none;
+  }
+  details.info-panel > summary::-webkit-details-marker { display: none; }
+  details.info-panel > summary::after {
+    content: "▾";
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+  }
+  details.info-panel:not([open]) > summary::after { transform: rotate(90deg); }
+  .panel-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin: 12px 0 16px;
+  }
+  .compare-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .compare-card.new-plan {
+    border-color: var(--emerald);
+    background: linear-gradient(180deg, var(--emerald-soft) 0%, var(--bg-soft) 100%);
+  }
+  .compare-card h3 {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .compare-card ul { margin: 0; padding-right: 18px; font-size: 0.9rem; }
+  .compare-card li { margin-bottom: 4px; }
+
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .market-badge {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    text-align: center;
+  }
+  .market-badge .mb-num {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.3;
+  }
+  .market-badge.hot .mb-num { color: var(--emerald); }
+  .market-badge .mb-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .rule-item {
+    background: var(--bg-soft);
+    border-right: 3px solid var(--primary);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 0.89rem;
+  }
+  .rule-item strong { display: block; margin-bottom: 2px; color: var(--text); }
+
+  /* SESSION SPLIT */
+  .session-bar {
+    display: flex;
+    border-radius: 9px;
+    overflow: hidden;
+    margin: 12px 0 6px;
+    height: 30px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .sb-1 { width: 10%; background: #6d28d9; display:flex; align-items:center; justify-content:center; min-width:54px; }
+  .sb-2 { width: 25%; background: #1d4ed8; display:flex; align-items:center; justify-content:center; }
+  .sb-3 { width: 45%; background: #059669; display:flex; align-items:center; justify-content:center; }
+  .sb-4 { width: 20%; background: #d97706; display:flex; align-items:center; justify-content:center; }
+
+  /* PROJECTS */
+  .section-title {
+    font-size: 1.22rem;
+    font-weight: 800;
+    margin: 26px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .project-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 4px solid var(--primary);
+  }
+  .project-card.p2 { border-top-color: var(--teal); }
+  .project-card.p3 { border-top-color: var(--purple); }
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .project-head h3 { margin: 0; font-size: 1rem; line-height: 1.45; }
+  .project-when {
+    font-size: 0.76rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .project-desc { margin: 0; font-size: 0.87rem; color: var(--text-muted); }
+  .stack-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stack-chip {
+    font-size: 0.74rem;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .project-card.p2 .stack-chip { background: var(--teal-soft); color: var(--teal); }
+  .project-card.p3 .stack-chip { background: var(--purple-soft); color: var(--purple); }
+  .dod-list {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-top: 1px dashed var(--border);
+    padding-top: 9px;
+  }
+  .dod-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.83rem;
+    cursor: pointer;
+  }
+  .dod-item input[type="checkbox"] {
+    margin-top: 4px;
+    accent-color: var(--emerald);
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+  .dod-item.done label {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    opacity: 0.82;
+  }
+
+  /* FILTER BAR */
+  .filter-panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .filter-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pill-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-left: 4px; }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    font-weight: 500;
+  }
+  .pill:hover { border-color: var(--primary); color: var(--primary); }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .pill.status-pill.active { background: var(--emerald); border-color: var(--emerald); }
+
+  /* MONTH CARDS */
+  .month-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .month-header {
+    padding: 15px 18px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+  }
+  .month-header-main { flex: 1; min-width: 240px; }
+  .month-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .month-title { margin: 0; font-size: 1.09rem; font-weight: 800; color: var(--text); }
+  .month-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .mini-progress {
+    width: 110px;
+    height: 8px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mini-fill {
+    height: 100%;
+    background: var(--emerald);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .month-chevron {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+  }
+  .month-card.collapsed .month-chevron { transform: rotate(90deg); }
+  .month-card.collapsed .weeks-wrap { display: none; }
+
+  .weeks-wrap {
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(490px, 1fr));
+    gap: 13px;
+  }
+  @media (max-width: 620px) {
+    .weeks-wrap { grid-template-columns: 1fr; }
+    .dash-top { grid-template-columns: repeat(2, 1fr); }
+    .dashboard { position: static; }
+  }
+
+  /* WEEK CARDS */
+  .week-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .week-card:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+  .week-card.completed {
+    border-color: var(--emerald);
+    background: linear-gradient(180deg, var(--emerald-soft) 0%, var(--bg-elev) 36%);
+  }
+  .week-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .week-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-left: 6px;
+  }
+  .week-card.completed .week-badge { background: var(--emerald); }
+  .week-days {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .week-hours {
+    font-size: 0.78rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .week-title {
+    margin: 2px 0 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 1px 8px;
+    border-radius: 5px;
+    font-weight: 600;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .tag.t-python { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+  .tag.t-db { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
+  .tag.t-django { background: var(--emerald-soft); color: var(--emerald); border-color: transparent; }
+  .tag.t-devops { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+  .tag.t-fastapi { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
+  .tag.t-ai { background: var(--purple-soft); color: var(--purple); border-color: transparent; }
+  .tag.t-project { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
+  .tag.t-career { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+
+  .task-list {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .task-item {
+    background: var(--bg-soft);
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 6px 9px;
+    transition: all 0.15s ease;
+  }
+  .task-item:hover { border-color: var(--border); }
+  .task-item.checked { opacity: 0.72; }
+  .task-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+  .task-item input[type="checkbox"] {
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--emerald);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .task-item.checked .task-text { text-decoration: line-through; color: var(--text-muted); }
+  .task-hr {
+    margin-right: auto;
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    padding-right: 6px;
+    font-weight: 600;
+  }
+
+  .week-footer {
+    margin-top: auto;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+  }
+  .wf-line strong { color: var(--text); }
+  .wf-line { color: var(--text-muted); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--bg-elev);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* PRINT */
+  @media print {
+    :root, [data-theme="dark"] {
+      --bg: #ffffff;
+      --bg-elev: #ffffff;
+      --bg-soft: #f4f6fa;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --emerald: #047857;
+    }
+    body { font-size: 9.5pt; background: #fff !important; color: #111 !important; }
+    .hero { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 18px 16px; }
+    .dashboard, .filter-panel, .action-btns, .toast { display: none !important; }
+    .month-card.collapsed .weeks-wrap { display: grid !important; }
+    .weeks-wrap { grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
+    .week-card, .project-card, .month-header { break-inside: avoid; page-break-inside: avoid; }
+    .month-card { box-shadow: none; break-inside: auto; }
+    .container { max-width: 100%; padding: 0 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>نقشه راه جامع ۹ ماهه مهندسی بک‌اند پایتون (<span class="ltr">Django + FastAPI + AI/LLM</span>)</h1>
+      <p class="hero-sub">
+        ارتقایافته از رودمپ قبلی (روزهای ۱ تا ۱۲ گذرانده شده) بر اساس داده‌های زنده بازار کار ایران (دی ۱۴۰۵) — ویژه قبولی در شرکت‌های <strong>تهران، شیراز (شهرک آرین) و موقعیت‌های دورکاری</strong>.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge accent">نقطه شروع: روز ۱۳ (بعد از مقدمات <span class="ltr">asyncio</span>)</span>
+        <span class="hero-badge">۳۶ هفته | روز ۱۳ تا ۲۷۰</span>
+        <span class="hero-badge">مجموع: ۷۸۰ ساعت تمرین عمیق</span>
+        <span class="hero-badge">۳ پروژه شاخص دیپلوی‌شده</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- INTERACTIVE DASHBOARD -->
+  <section class="dashboard" aria-label="داشبورد پیشرفت">
+    <div class="dash-top">
+      <div class="stat-card">
+        <span class="stat-label">تسک‌های انجام‌شده</span>
+        <span class="stat-value primary" id="stat-tasks">۰ / ۰</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">ساعت‌های تکمیل‌شده</span>
+        <span class="stat-value" id="stat-hours">۰ / ۷۸۰ ساعت</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">هفته‌های کامل‌شده</span>
+        <span class="stat-value emerald" id="stat-weeks">۰ / ۳۶ هفته</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">پروژه‌های شاخص (DoD)</span>
+        <span class="stat-value" id="stat-dod">۰ / ۰</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="overall-fill"></div></div>
+      <div class="progress-pct" id="overall-pct">۰٪</div>
+    </div>
+
+    <div class="dash-controls">
+      <div class="pace-group">
+        <span>سرعت مطالعه (۶ روز/هفته):</span>
+        <button class="pace-btn" data-pace="2.5">۲.۵ ساعت/روز</button>
+        <button class="pace-btn active" data-pace="3">۳ ساعت/روز (پیشنهادی)</button>
+        <button class="pace-btn" data-pace="3.5">۳.۵ ساعت/روز</button>
+        <button class="pace-btn" data-pace="4">۴ ساعت/روز</button>
+        <span class="pace-estimate" id="pace-estimate">زمان باقی‌مانده: ~۴۳ هفته (~۱۰ ماه)</span>
+      </div>
+      <div class="action-btns">
+        <button class="btn" id="btn-theme" title="تغییر تم">🌙 حالت تاریک</button>
+        <button class="btn" id="btn-expand-all">باز کردن همه</button>
+        <button class="btn" id="btn-collapse-all">بستن همه</button>
+        <button class="btn" id="btn-export">خروجی JSON</button>
+        <button class="btn" id="btn-import">ورودی JSON</button>
+        <input type="file" id="import-file" accept=".json" hidden>
+        <button class="btn" id="btn-print">چاپ / PDF</button>
+        <button class="btn danger" id="btn-reset">ریست پیشرفت</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAP ANALYSIS & LIVE MARKET DATA -->
+  <details class="info-panel" open>
+    <summary>📊 تحلیل شکاف با رودمپ قبلی (۱ تا ۱۲۶) و آمار زنده بازار کار ایران (دی ۱۴۰۵)</summary>
+    <div class="panel-body">
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h3><span>رودمپ قبلی (<span class="ltr">Python → Django</span>)</span><span class="tag">~۳۵–۴۰٪ بازار</span></h3>
+          <ul>
+            <li>روزهای ۱ تا ۱۲ (پایتون پایه، فایل، OOP مقدماتی، <code>requests</code>، شروع <code>asyncio</code>) انجام شده.</li>
+            <li>باقی‌مانده قبلی: روز ۱۳ تا ۱۲۶ (۲۲۸ ساعت، روزی ۲ ساعت) — فقط در سطح <strong>جونیور Django/DRF</strong>.</li>
+            <li>موارد غایب در رودمپ قبلی: <code>SOLID</code>/<code>Clean Code</code>، لینوکس کاربردی، <code>Docker</code>، <code>Redis</code>، <code>Celery</code>/<code>RabbitMQ</code>، <code>CI/CD</code>، <code>Nginx</code>/<code>VPS</code>، <code>FastAPI</code> ناهمزمان، مبانی <code>ML</code>، <code>LLM/RAG/AI Agents</code> و <code>DSA / System Design</code>.</li>
+          </ul>
+        </div>
+        <div class="compare-card new-plan">
+          <h3><span>رودمپ جدید ۹ ماهه (<span class="ltr">Production Backend + AI</span>)</span><span class="tag t-django">~۹۰٪+ نیاز آگهی‌ها</span></h3>
+          <ul>
+            <li>محدودیت روزی ۲ ساعت برداشته شد؛ طراحی‌شده بر پایه <strong>~۷۸۰ ساعت عمیق</strong> (پیشنهاد: ۳ تا ۳.۵ ساعت/روز، ۶ روز/هفته).</li>
+            <li>پوشش کامل چرخه تولید نرم‌افزار: از <strong>Django/DRF</strong> و <strong>FastAPI Async</strong> تا <strong>Docker + Celery + CI/CD + VPS</strong>.</li>
+            <li>بخش اختصاصی <strong>AI/ML کاربردی برای بک‌اند</strong> (<code>pgvector</code>، <code>RAG</code> فارسی/انگلیسی، <code>Tool-Calling Agents</code>) که دقیقاً در تهران، کوئرا و شیراز بیشترین تقاضا را دارد.</li>
+            <li>خروجی نهایی: <strong>۳ پروژه دیپلوی‌شده واقعی</strong> + آمادگی مصاحبه (<code>DSA</code> + <code>System Design</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:6px; font-weight:600;">
+        درصد تکرار واقعی مهارت‌ها در آگهی‌های فعال برنامه‌نویسی دی ۱۴۰۵ (اسکن مستقیم جاب‌ویژن، جابینجا و کوئرا):
+      </div>
+      <div class="market-grid">
+        <div class="market-badge"><div class="mb-num">۶۲٪</div><div class="mb-label"><span class="ltr">SQL / PostgreSQL</span><br>آگهی‌های تهران</div></div>
+        <div class="market-badge"><div class="mb-num">۵۸٪</div><div class="mb-label"><span class="ltr">Git / GitHub</span><br>اجباری در رزومه</div></div>
+        <div class="market-badge"><div class="mb-num">۵۵٪</div><div class="mb-label"><span class="ltr">REST API</span><br>ستون فقرات بک‌اند</div></div>
+        <div class="market-badge"><div class="mb-num">۴۷٪</div><div class="mb-label"><span class="ltr">Clean Code / SOLID</span><br>مرز قبولی مصاحبه</div></div>
+        <div class="market-badge"><div class="mb-num">۳۹٪</div><div class="mb-label"><span class="ltr">Docker</span><br>تبدیل‌شده به پیش‌نیاز</div></div>
+        <div class="market-badge"><div class="mb-num">۳۵٪</div><div class="mb-label"><span class="ltr">CI/CD</span><br>GitHub Actions / GitLab</div></div>
+        <div class="market-badge hot"><div class="mb-num">۲۸٪ / ۴۲٪</div><div class="mb-label"><span class="ltr">Python</span><br>تهران / شیراز (کوئرا ۴۱٪)</div></div>
+        <div class="market-badge hot"><div class="mb-num">۲۸٪ / ۳۸.۵٪</div><div class="mb-label"><span class="ltr">AI / LLM / ML</span><br>تهران / شیراز</div></div>
+        <div class="market-badge"><div class="mb-num">۲۷٪</div><div class="mb-label"><span class="ltr">Redis</span><br>کش و صف تهران</div></div>
+        <div class="market-badge"><div class="mb-num">۲۱٪</div><div class="mb-label"><span class="ltr">RabbitMQ / Kafka</span><br>و معماری میکروسرویس</div></div>
+        <div class="market-badge"><div class="mb-num">۱۹٪</div><div class="mb-label"><span class="ltr">Linux</span><br>سرور و استقرار</div></div>
+        <div class="market-badge hot"><div class="mb-num">۱۵۰+</div><div class="mb-label">آگهی دورکاری فعال<br>بیش از ۱۰ برابر حضوری شیراز</div></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- LEARNING RULES -->
+  <details class="info-panel">
+    <summary>🧠 قوانین طلایی یادگیری و ساختار هر جلسه روزانه</summary>
+    <div class="panel-body">
+      <div class="session-bar" title="تقسیم‌بندی زمان یک جلسه ۳ ساعته">
+        <div class="sb-1">۱۰٪ یادآوری</div>
+        <div class="sb-2">۲۵٪ مفهوم عمیق</div>
+        <div class="sb-3">۴۵٪ کدنویسی عملی روی پروژه</div>
+        <div class="sb-4">۲۰٪ تست، گیت و مرور</div>
+      </div>
+      <div class="rules-grid">
+        <div class="rule-item"><strong>۱. قانون بازیابی از حافظه</strong>۱۰ دقیقه اول هر جلسه، مبحث دیروز را بدون نگاه کردن به جزوه روی کاغذ یا کد پیاده کن.</div>
+        <div class="rule-item"><strong>۲. معیار قبولی واقعی</strong>تا نتوانی کد را بدون کپی‌پیست بنویسی و توضیح دهی «چرا این‌طوری کار می‌کند»، به هفته بعد نرو.</div>
+        <div class="rule-item"><strong>۳. هر جلسه یک کامیت تمیز</strong>تاریخچه سبز گیت‌هاب با پیام‌های <code>Conventional Commits</code> یکی از قوی‌ترین سیگنال‌های استخدامی است.</div>
+        <div class="rule-item"><strong>۴. استفاده درست از هوش مصنوعی</strong>از AI برای دیباگ، ریویو کد و فهم عمیق‌تر استفاده کن، نه برای نوشتن کل کد بدون درک منطق آن.</div>
+        <div class="rule-item"><strong>۵. زبان انگلیسی فنی (۴۷٪ آگهی‌ها)</strong>مستندات رسمی Django، FastAPI و PostgreSQL را انگلیسی بخوان تا در مصاحبه فنی دستت باز باشد.</div>
+        <div class="rule-item"><strong>۶. خروجی به‌جای تئوری</strong>در هر فاز باید یک ویژگی قابل اجرا روی یکی از ۳ پروژه شاخصت اضافه و روی گیت‌هاب یا سرور منتشر شود.</div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 3 FLAGSHIP PROJECTS -->
+  <div class="section-title">
+    <span>🏆 ۳ پروژه شاخص پورتفولیو (ستون فقرات قبولی در مصاحبه)</span>
+    <span style="font-size:0.82rem; color:var(--text-muted); font-weight:500;">تیک هر مورد به‌صورت خودکار در مرورگر ذخیره می‌شود</span>
+  </div>
+  <section class="projects-grid" id="projects-grid"></section>
+
+  <!-- FILTERS -->
+  <section class="filter-panel" aria-label="جستجو و فیلتر برنامه">
+    <div class="filter-top">
+      <input type="search" id="search-input" class="search-input" placeholder="جستجو در موضوعات، ابزارها یا تمرین‌ها (مثلاً: Celery، pgvector، JWT، N+1، شیراز)...">
+      <span id="filter-count" style="font-size:0.83rem; color:var(--text-muted); font-weight:600; white-space:nowrap;">نمایش ۳۶ هفته</span>
+    </div>
+    <div class="pill-row" id="month-pills">
+      <span class="pill-label">ماه:</span>
+    </div>
+    <div class="pill-row" id="track-pills">
+      <span class="pill-label">مهارت:</span>
+    </div>
+    <div class="pill-row" id="status-pills">
+      <span class="pill-label">وضعیت:</span>
+      <button class="pill status-pill active" data-status="all">همه</button>
+      <button class="pill status-pill" data-status="todo">باقی‌مانده</button>
+      <button class="pill status-pill" data-status="done">انجام‌شده</button>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <div class="section-title">
+    <span>📅 برنامه هفته به هفته (ماه ۱ تا ۹ | روز ۱۳ تا ۲۷۰)</span>
+  </div>
+  <section id="curriculum-root"></section>
+
+  <footer>
+    طراحی‌شده بر اساس وضعیت فعلی تو (تکمیل روزهای ۱ تا ۱۲ پایتون) و آمار واقعی بازار کار برنامه‌نویسی ایران — دی ۱۴۰۵ (تهران، شیراز و دورکاری).<br>
+    تمامی پیشرفت‌ها به‌صورت محلی در <code>localStorage</code> مرورگر ذخیره می‌شوند و فایل بدون اینترنت هم کاملاً قابل استفاده است.
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "py_backend_ai_9m_v1";
+
+const PROJECTS_DATA = [
+  {
+    id: "p1",
+    cssClass: "",
+    title: "۱. TaskFlow Pro — پلتفرم SaaS مدیریت تیم و وظایف",
+    when: "ماه ۴ تا ۵",
+    desc: "ارتقای پروژه تمرینی TaskFlow به یک محصول واقعی چندکاربره (Multi-Tenant) آماده Production با معماری Service Layer، صف پس‌زمینه و استقرار کامل روی Docker و سرور لینوکس.",
+    stack: ["Django", "DRF", "PostgreSQL", "Redis", "Celery", "JWT", "Docker", "GitHub Actions", "Nginx"],
+    dod: [
+      { id: "p1-d1", text: "احراز هویت JWT با Access/Refresh، چرخش توکن و Custom User Model از ابتدا" },
+      { id: "p1-d2", text: "دسترسی نقش‌محور (RBAC: Admin/Manager/Member) و Object-Level Permissions امن" },
+      { id: "p1-d3", text: "کش Redis روی لیست‌های پرمصرف + Celery برای ارسال ایمیل/گزارش و یادآوری زمان‌بندی‌شده" },
+      { id: "p1-d4", text: "بهینه‌سازی N+1، مستندات OpenAPI/Swagger با drf-spectacular و پوشش تست بالای ۷۵٪" },
+      { id: "p1-d5", text: "Docker Compose + Pipeline خودکار GitHub Actions + دیپلوی زنده با HTTPS روی VPS یا Liara" }
+    ]
+  },
+  {
+    id: "p2",
+    cssClass: "p2",
+    title: "۲. سرویس Real-Time API و سیستم اعلان/تحلیل زنده",
+    when: "ماه ۶",
+    desc: "یک میکروسرویس فوق‌سریع و کاملاً ناهمزمان با FastAPI برای دریافت رویدادها، انتشار آنی از طریق Redis Pub/Sub و نمایش زنده روی WebSocket / SSE.",
+    stack: ["FastAPI", "Pydantic v2", "SQLAlchemy 2.0 Async", "asyncpg", "Alembic", "Redis Pub/Sub", "WebSockets", "pytest-asyncio"],
+    dod: [
+      { id: "p2-d1", text: "معماری کاملاً Async از لایه Route تا دیتابیس با asyncpg و SQLAlchemy 2.0" },
+      { id: "p2-d2", text: "سیستم اعلان زنده (Real-Time) با WebSocket و fallback با Server-Sent Events (SSE)" },
+      { id: "p2-d3", text: "مدیریت خطای یکپارچه، Rate Limiting روی Redis و تست کامل ناهمزمان با AsyncClient" },
+      { id: "p2-d4", text: "مستندسازی کامل، Benchmark ساده پاسخ‌دهی و دیپلوی داخل کانتینر Docker" }
+    ]
+  },
+  {
+    id: "p3",
+    cssClass: "p3",
+    title: "۳. Capstone: دستیار هوشمند اسناد سازمانی (Persian/EN RAG + Agent)",
+    when: "ماه ۸ تا ۹",
+    desc: "پروژه متمایزکننده برای مصاحبه‌های تهران و شیراز: آپلود اسناد PDF/Docs، پردازش پس‌زمینه و برداری‌سازی در pgvector، جستجوی ترکیبی (Hybrid Search)، پاسخ‌دهی Streaming و Tool-Calling Agent.",
+    stack: ["FastAPI", "PostgreSQL + pgvector", "Hybrid Search", "LLM API / Ollama", "AI Agents", "Celery", "SSE Streaming", "Eval Suite"],
+    dod: [
+      { id: "p3-d1", text: "Pipeline ناهمزمان آپلود و Chunking اسناد فارسی/انگلیسی با Celery و ذخیره در pgvector" },
+      { id: "p3-d2", text: "جستجوی ترکیبی (BM25 + Vector) به همراه Reranking و نمایش دقیق منبع (Citation) در پاسخ" },
+      { id: "p3-d3", text: "Tool-Calling Agent با حافظه مکالمه، Guardrails در برابر Prompt Injection و پاسخ Streaming (SSE)" },
+      { id: "p3-d4", text: "مجموعه ارزیابی کیفیت (Eval Suite) + ردیابی هزینه/توکن + نمودار معماری و README انگلیسی حرفه‌ای" },
+      { id: "p3-d5", text: "دیپلوی زنده با Docker Compose و ویدیوی دمو کوتاه ۲ دقیقه‌ای برای لینکدین و رزومه" }
+    ]
+  }
+];
+
+const TRACKS = [
+  { key: "all", label: "همه" },
+  { key: "python", label: "Python & Clean Code" },
+  { key: "db", label: "SQL & Postgres" },
+  { key: "django", label: "Django & DRF" },
+  { key: "devops", label: "DevOps & Docker" },
+  { key: "fastapi", label: "FastAPI & Async" },
+  { key: "ai", label: "AI / ML / LLM" },
+  { key: "project", label: "پروژه‌ها" },
+  { key: "career", label: "مصاحبه و استخدام" }
+];
+
+const ROADMAP_DATA = [
+  {
+    month: 1,
+    title: "ماه ۱: تکمیل پایتون حرفه‌ای، گیت، لینوکس، تست و معماری تمیز",
+    days: "روز ۱۳ تا ۴۰",
+    goal: "تبدیل کدنویسی تمرینی روزهای ۱ تا ۱۲ به سطح مهندسی استاندارد با تست خودکار، کنترل نسخه تیمی، لینوکس و SOLID.",
+    weeks: [
+      {
+        week: 1, days: "روز ۱۳ تا ۱۹", hours: 21,
+        title: "تکمیل Asyncio حرفه‌ای + Concurrency و درک GIL",
+        tracks: ["python"],
+        tasks: [
+          { id: "w1-t1", hrs: 6, text: "ادامه <code>asyncio</code>: کار با <code>create_task</code>، <code>TaskGroup</code>، <code>asyncio.timeout</code> و محدودسازی همزمانی با <code>Semaphore</code>" },
+          { id: "w1-t2", hrs: 5, text: "مدیریت خطا در <code>async</code> (<code>return_exceptions</code> و <code>except*</code>) + جایگزینی <code>requests</code> با <code>httpx.AsyncClient</code>" },
+          { id: "w1-t3", hrs: 6, text: "آشنایی عملی با <code>threading</code>، <code>Lock</code>، <code>multiprocessing</code> و مفهوم <code>GIL</code> (تفاوت I/O-bound و CPU-bound)" },
+          { id: "w1-t4", hrs: 4, text: "مینی‌پروژه: اسکریپت همزمان جمع‌آوری و سینک دیتا از یک API تمرینی با Rate Limit و لاگ زمان اجرا" }
+        ],
+        deliverable: "ماژول <code>async_syncer.py</code> با Semaphore، Retry و Timeout در پوشه <code>TaskFlow</code>",
+        mastery: "بتوانی بدون نگاه کردن توضیح دهی چه زمانی باید از <code>asyncio</code>، چه زمانی <code>threading</code> و چه زمانی <code>multiprocessing</code> استفاده کرد."
+      },
+      {
+        week: 2, days: "روز ۲۰ تا ۲۶", hours: 21,
+        title: "Git و GitHub حرفه‌ای + لینوکس کاربردی برای بک‌اند",
+        tracks: ["devops", "python"],
+        tasks: [
+          { id: "w2-t1", hrs: 6, text: "Git عمیق: <code>branch</code>، <code>merge</code>، <code>rebase</code>، <code>stash</code>، <code>cherry-pick</code>، حل Conflict و نوشتن <code>.gitignore</code> استاندارد" },
+          { id: "w2-t2", hrs: 4, text: "GitHub تیمی: Pull Request، Code Review، Issues، پیام‌های <code>Conventional Commits</code> و ساخت README مرتب" },
+          { id: "w2-t3", hrs: 7, text: "لینوکس (WSL/Ubuntu): فایل‌سیستم، مجوزها (<code>chmod</code>/<code>chown</code>)، <code>grep</code>/<code>awk</code>، مدیریت پروسس‌ها، <code>env</code> و <code>curl</code>" },
+          { id: "w2-t4", hrs: 4, text: "مبانی سرور: <code>ssh</code>، کلیدهای SSH، مفهوم <code>systemd</code> و اجرای اسکریپت ساده Bash" }
+        ],
+        deliverable: "ریپوی تمیز <code>TaskFlow</code> روی GitHub با حداقل ۳ شاخه feature، یک PR مرج‌شده و بدون فایل حساس",
+        mastery: "حل دستی یک Merge Conflict و انتقال/مدیریت یک سرویس ساده در ترمینال لینوکس بدون رابط گرافیکی."
+      },
+      {
+        week: 3, days: "روز ۲۷ تا ۳۳", hours: 21,
+        title: "تست‌نویسی با pytest + ابزارهای مدرن کیفیت کد",
+        tracks: ["python"],
+        tasks: [
+          { id: "w3-t1", hrs: 7, text: "<code>pytest</code> پایه تا پیشرفته: <code>assert</code>، <code>fixture</code> (و <code>conftest.py</code>)، <code>parametrize</code> و <code>pytest.raises</code>" },
+          { id: "w3-t2", hrs: 5, text: "تست ایزوله با <code>unittest.mock</code> و <code>monkeypatch</code> (شبیه‌سازی درخواست HTTP) + گزارش <code>pytest-cov</code>" },
+          { id: "w3-t3", hrs: 5, text: "<code>Type Hints</code> مدرن پایتون ۳.۱۲+، <code>dataclass</code>، چک‌کردن استاتیک با <code>mypy</code> و <code>Docstring</code>" },
+          { id: "w3-t4", hrs: 4, text: "مدیریت پکیج مدرن با <code>uv</code>، فرمت و لینت خودکار با <code>ruff</code> و راه‌اندازی <code>pre-commit</code>" }
+        ],
+        deliverable: "پکیج <code>TaskFlow</code> مجهز به <code>pyproject.toml</code>، تایپ‌هینت کامل، <code>ruff</code> بدون خطا و حداقل ۲۰ تست <code>pytest</code> سبز",
+        mastery: "تست کردن یک تابع وابسته به API خارجی بدون اتصال واقعی به اینترنت (با Mock)."
+      },
+      {
+        week: 4, days: "روز ۳۴ تا ۴۰", hours: 22,
+        title: "OOP پیشرفته، Clean Code، اصول SOLID و الگوهای طراحی",
+        tracks: ["python"],
+        tasks: [
+          { id: "w4-t1", hrs: 6, text: "OOP عمیق پایتون: Magic Methods، <code>@property</code>، ABC/Protocol، Composition در برابر Inheritance" },
+          { id: "w4-t2", hrs: 6, text: "اصول <code>SOLID</code> و <code>Clean Code</code> (نام‌گذاری، توابع کوچک، مدیریت تمیز Exceptionها، Logging به‌جای print)" },
+          { id: "w4-t3", hrs: 6, text: "الگوهای کاربردی بک‌اند: <code>Service Layer</code>، <code>Repository</code>، <code>Factory</code>، <code>Strategy</code> و <code>Dependency Injection</code>" },
+          { id: "w4-t4", hrs: 4, text: "ریفکتور کامل <code>TaskFlow</code> به ساختار ماژولار + مرور جامع ماه ۱ از حافظه" }
+        ],
+        deliverable: "نسخه ریفکتور‌شده <code>TaskFlow v1</code> با لایه‌بندی Domain / Service / Storage و پوشش تست بالا",
+        mastery: "توضیح تفاوت عملی Repository و Service Layer و ارائه یک مثال واقعی از نقص <code>SRP</code> و <code>DIP</code>."
+      }
+    ]
+  },
+  {
+    month: 2,
+    title: "ماه ۲: مهندسی دیتابیس — SQL پیشرفته، PostgreSQL، SQLAlchemy 2.0 و Redis",
+    days: "روز ۴۱ تا ۶۸",
+    goal: "تسلط واقعی روی دیتابیس رابطه‌ای و کش (مهم‌ترین مهارت مشترک ۶۲٪ آگهی‌های تهران و ۳۱٪ شیراز).",
+    weeks: [
+      {
+        week: 5, days: "روز ۴۱ تا ۴۷", hours: 22,
+        title: "SQL پایه تا پیشرفته (کوئری‌نویسی تحلیلی واقعی)",
+        tracks: ["db"],
+        tasks: [
+          { id: "w5-t1", hrs: 6, text: "مبانی و CRUD: <code>SELECT</code>، <code>WHERE</code>، <code>ORDER BY</code>، <code>LIMIT/OFFSET</code>، <code>INSERT</code>، <code>UPDATE</code>، <code>DELETE</code> و قیود جدول" },
+          { id: "w5-t2", hrs: 6, text: "انواع <code>JOIN</code> (INNER / LEFT / RIGHT / SELF) + تجمیع داده با <code>GROUP BY</code> و <code>HAVING</code>" },
+          { id: "w5-t3", hrs: 6, text: "کوئری‌های حرفه‌ای: <code>Subqueries</code>، <code>CTE (WITH)</code> و <code>Window Functions</code> (<code>ROW_NUMBER</code>, <code>RANK</code>, <code>LAG/LEAD</code>)" },
+          { id: "w5-t4", hrs: 4, text: "حل ۲۰ مسئله واقعی SQL روی جداول <code>users</code>، <code>projects</code>، <code>tasks</code> و <code>tags</code>" }
+        ],
+        deliverable: "فایل <code>taskflow_queries.sql</code> شامل ۲۵ کوئری پیشرفته و گزارش‌های آماری مستند",
+        mastery: "نوشتن کوئری گزارش «۳ تسک آخر هر کاربر فعال در ۳۰ روز گذشته» بدون نگاه کردن (با Window Function یا CTE)."
+      },
+      {
+        week: 6, days: "روز ۴۸ تا ۵۴", hours: 22,
+        title: "PostgreSQL حرفه‌ای: طراحی اسکیما، ایندکس و بهینه‌سازی",
+        tracks: ["db"],
+        tasks: [
+          { id: "w6-t1", hrs: 5, text: "نصب PostgreSQL، ساخت کاربر و دیتابیس، کار با <code>psql</code> و ابزارهایی مثل DBeaver + تایپ‌های خاص (<code>JSONB</code>, <code>UUID</code>, <code>TIMESTAMPTZ</code>)" },
+          { id: "w6-t2", hrs: 5, text: "طراحی ERD و Normalization (1NF تا 3NF) و زمان درست Denormalization" },
+          { id: "w6-t3", hrs: 7, text: "ایندکس‌ها (<code>B-Tree</code>, <code>Composite</code>, <code>Partial</code>, <code>GIN</code>) و تحلیل دقیق کوئری با <code>EXPLAIN ANALYZE</code>" },
+          { id: "w6-t4", hrs: 5, text: "تراکنش‌ها (<code>ACID</code>)، سطوح Isolation، رفع Race Condition با <code>SELECT FOR UPDATE</code> و جلوگیری از Deadlock" }
+        ],
+        deliverable: "نمودار ERD کامل <code>TaskFlow</code> + گزارش قبل/بعد بهینه‌سازی یک کوئری کند با <code>EXPLAIN ANALYZE</code> روی ۱۰۰ هزار رکورد تستی",
+        mastery: "تفسیر Seq Scan vs Index Scan در خروجی EXPLAIN و توضیح چرایی انتخاب ترتیب ستون‌ها در Composite Index."
+      },
+      {
+        week: 7, days: "روز ۵۵ تا ۶۱", hours: 21,
+        title: "SQLAlchemy 2.0 و Alembic Migrations",
+        tracks: ["db", "python"],
+        tasks: [
+          { id: "w7-t1", hrs: 5, text: "امنیت دیتابیس با <code>psycopg3</code> (پارامتر امن و جلوگیری از <code>SQL Injection</code>) + تفاوت با <code>sqlite3</code>" },
+          { id: "w7-t2", hrs: 7, text: "<code>SQLAlchemy 2.0</code> (سبک مدرن <code>Mapped</code> و <code>select()</code>): Engine، Session، مدل‌ها و Relationshipها" },
+          { id: "w7-t3", hrs: 5, text: "مدیریت تغییرات اسکیما با <code>Alembic</code> (ساخت migration، <code>upgrade</code>/<code>downgrade</code> و اصلاح دستی)" },
+          { id: "w7-t4", hrs: 4, text: "اتصال کامل لایه ذخیره‌سازی <code>TaskFlow</code> به PostgreSQL با Repository مبتنی بر SQLAlchemy" }
+        ],
+        deliverable: "ریپوی <code>TaskFlow</code> متصل به PostgreSQL با مدل‌های رابطه‌دار و حداقل ۲ migration در Alembic",
+        mastery: "توضیح مفهوم Connection Pooling، چرخه عمر Session و دلیل عدم استفاده از <code>f-string</code> در کوئری‌های SQL."
+      },
+      {
+        week: 8, days: "روز ۶۲ تا ۶۸", hours: 20,
+        title: "Redis کاربردی و تست لایه دیتابیس",
+        tracks: ["db", "devops"],
+        tasks: [
+          { id: "w8-t1", hrs: 6, text: "نصب Redis و ساختمان داده‌های کلیدی: Strings، Hashes، Lists، Sets و Sorted Sets با پکیج <code>redis-py</code>" },
+          { id: "w8-t2", hrs: 5, text: "الگوهای واقعی: <code>Cache-Aside</code>، <code>TTL</code>، Cache Invalidation و پیاده‌سازی یک <code>Rate Limiter</code> ساده" },
+          { id: "w8-t3", hrs: 5, text: "نوشتن تست‌های یکپارچه (Integration Tests) برای لایه دیتابیس و کش با rollback خودکار" },
+          { id: "w8-t4", hrs: 4, text: "مرور جامع ماه ۲: حل ۱۰ مسئله SQL و ترسیم جریان خواندن/کش‌کردن داده از حافظه" }
+        ],
+        deliverable: "لایه کش Redis + تست‌های کامل دیتابیس برای <code>TaskFlow</code> با سرعت پاسخ‌دهی اندازه‌گیری‌شده",
+        mastery: "توضیح دقیق Cache Stampede و نحوه انتخاب TTL و سیاست ابطال کش (Invalidation) در سیستم واقعی."
+      }
+    ]
+  },
+  {
+    month: 3,
+    title: "ماه ۳: هسته Django و بهینه‌سازی ORM (متمرکز بر بک‌اند)",
+    days: "روز ۶۹ تا ۹۶",
+    goal: "تسلط کامل بر قلب Django (Models، Custom User، ORM بدون N+1، Auth و تست) بدون اتلاف وقت روی Templates و CSS.",
+    weeks: [
+      {
+        week: 9, days: "روز ۶۹ تا ۷۵", hours: 22,
+        title: "HTTP عمیق، معماری MVT، ساختار پروژه و Custom User",
+        tracks: ["django"],
+        tasks: [
+          { id: "w9-t1", hrs: 5, text: "چرخه کامل HTTP Request/Response، Headers، Cookies، Sessions، Status Codeها و معماری <code>MVT</code>" },
+          { id: "w9-t2", hrs: 5, text: "راه‌اندازی حرفه‌ای Django: Split Settings (<code>base/dev/prod</code>)، مدیریت <code>.env</code> با <code>django-environ</code>" },
+          { id: "w9-t3", hrs: 6, text: "<strong>Custom User Model</strong> (<code>AbstractUser</code> / <code>AbstractBaseUser</code>) و تنظیم <code>AUTH_USER_MODEL</code> <strong>قبل از اولین migrate</strong>" },
+          { id: "w9-t4", hrs: 6, text: "<code>URLs</code>، <code>Views</code> (مقدماتی FBV/CBV) و مرور بسیار سبک Templates/Static (فقط در حد فهم دیباگ)" }
+        ],
+        deliverable: "اسکلت استاندارد پروژه Django برای <code>TaskFlow</code> با Custom User مبتنی بر ایمیل و تنظیمات محیطی امن",
+        mastery: "توضیح دلیل فنی اینکه چرا ساخت Custom User بعد از اولین migrate در پروژه‌های واقعی بسیار پرهزینه است."
+      },
+      {
+        week: 10, days: "روز ۷۶ تا ۸۲", hours: 22,
+        title: "Models پیشرفته، رابطه‌ها، Migrations و Admin سفارشی",
+        tracks: ["django", "db"],
+        tasks: [
+          { id: "w10-t1", hrs: 7, text: "طراحی مدل‌های <code>Organization</code>، <code>Project</code>، <code>Task</code>، <code>Tag</code>، <code>Comment</code> با قیود <code>Meta.constraints</code> و ایندکس‌ها" },
+          { id: "w10-t2", hrs: 5, text: "رابطه‌های <code>ForeignKey</code> (<code>on_delete</code>)، <code>ManyToMany</code> با جدول <code>through</code> و <code>OneToOne</code>" },
+          { id: "w10-t3", hrs: 5, text: "Migrationهای پیشرفته (Data Migration با <code>RunPython</code>، بررسی SQL با <code>sqlmigrate</code>)" },
+          { id: "w10-t4", hrs: 5, text: "سفارشی‌سازی حرفه‌ای Django Admin (<code>list_display</code>, <code>inlines</code>, <code>list_select_related</code>, actions)" }
+        ],
+        deliverable: "مدل کامل دیتابیس <code>TaskFlow</code> با Admin حرفه‌ای و داده نمونه (Seed Command با <code>BaseCommand</code>)",
+        mastery: "نوشتن یک Custom Management Command و یک Data Migration ایمن بدون حذف داده قبلی."
+      },
+      {
+        week: 11, days: "روز ۸۳ تا ۸۹", hours: 22,
+        title: "Django ORM عمیق و رفع مشکل N+1 (مهم‌ترین بخش Django)",
+        tracks: ["django", "db"],
+        tasks: [
+          { id: "w11-t1", hrs: 7, text: "تسلط بر QuerySetها: <code>Q</code>، <code>F</code>، <code>annotate</code>، <code>aggregate</code>، <code>Subquery</code>، <code>OuterRef</code>، <code>Exists</code> و <code>Case/When</code>" },
+          { id: "w11-t2", hrs: 5, text: "تراکنش‌ها در Django: <code>transaction.atomic()</code>، <code>on_commit</code> و جلوگیری از تداخل با <code>select_for_update()</code>" },
+          { id: "w11-t3", hrs: 6, text: "<strong>کشف و رفع N+1</strong> با <code>select_related</code>، <code>prefetch_related</code>، <code>Prefetch</code> و <code>only/defer</code>" },
+          { id: "w11-t4", hrs: 4, text: "اندازه‌گیری تعداد کوئری‌ها با <code>django-debug-toolbar</code> و <code>assertNumQueries</code>" }
+        ],
+        deliverable: "ماژول <code>selectors.py</code> و <code>services.py</code> با کوئری‌های بهینه و کاهش تعداد کوئری لیست تسک‌ها به ۲ تا ۳ کوئری ثابت",
+        mastery: "بدانی دقیقاً چه زمانی <code>select_related</code> (JOIN) و چه زمانی <code>prefetch_related</code> (کوئری دوم + ادغام در پایتون) اجرا می‌شود."
+      },
+      {
+        week: 12, days: "روز ۹۰ تا ۹۶", hours: 22,
+        title: "Auth، Middleware، Signals در برابر Service Layer و تست Django",
+        tracks: ["django", "devops"],
+        tasks: [
+          { id: "w12-t1", hrs: 5, text: "Authentication/Authorization و Sessions، CSRF، Permissions پیش‌فرض Django و ساخت Middleware سفارشی (Request ID / Timing)" },
+          { id: "w12-t2", hrs: 4, text: "درک <code>Signals</code> و شناخت معایب آن (چرا در کدهای حرفه‌ای معمولاً <code>Service Layer</code> ترجیح داده می‌شود)" },
+          { id: "w12-t3", hrs: 7, text: "تست‌نویسی حرفه‌ای در Django با <code>pytest-django</code> و <code>factory_boy</code> (تست مدل‌ها، سرویس‌ها، کوئری‌ها و دسترسی)" },
+          { id: "w12-t4", hrs: 6, text: "دیپلوی آزمایشی سریع روی Liara یا Render با PostgreSQL + مرور جامع ماه ۳" }
+        ],
+        deliverable: "اپ بک‌اند Django دارای تست سبز، Middleware لاگ‌گیری و یک لینک تست آنلاین روی Liara/Render",
+        mastery: "پاسخ قانع‌کننده به سوال مصاحبه: چرخه کامل یک Request از Nginx تا View و برگشت به کلاینت چیست؟"
+      }
+    ]
+  },
+  {
+    month: 4,
+    title: "ماه ۴: Django REST Framework (DRF) حرفه‌ای + هسته پروژه شاخص ۱",
+    days: "روز ۹۷ تا ۱۲۴",
+    goal: "تبدیل شدن به یک توسعه‌دهنده API حرفه‌ای با معماری تمیز، امنیت OWASP، JWT، Swagger و شروع جدی پروژه شاخص ۱.",
+    weeks: [
+      {
+        week: 13, days: "روز ۹۷ تا ۱۰۳", hours: 22,
+        title: "طراحی RESTful API، Serializers و ساختار Viewها در DRF",
+        tracks: ["django"],
+        tasks: [
+          { id: "w13-t1", hrs: 5, text: "اصول طراحی RESTful (Naming، Idempotency، Versioning <code>/api/v1/</code>، Status Codes و قالب استاندارد خطا)" },
+          { id: "w13-t2", hrs: 7, text: "<code>Serializer</code> و <code>ModelSerializer</code>، فیلدهای تو در تو، <code>validate_&lt;field&gt;</code>، <code>SerializerMethodField</code> و جداسازی Input/Output Serializer" },
+          { id: "w13-t3", hrs: 6, text: "مقایسه عملی <code>@api_view</code>، <code>APIView</code>، <code>GenericAPIView</code> و <code>ModelViewSet</code> + <code>Routers</code>" },
+          { id: "w13-t4", hrs: 4, text: "ساخت Custom Exception Handler یکپارچه و مستندسازی قرارداد API" }
+        ],
+        deliverable: "نسخه اولیه API پروژه <code>TaskFlow Pro</code> برای پروژه‌ها و تسک‌ها با Serializerهای تفکیک‌شده ورودی/خروجی",
+        mastery: "بدانی چرا استفاده بی‌رویه از <code>ModelViewSet</code> در پروژه‌های بزرگ خطرناک است و چطور آن را با Service Layer کنترل کنی."
+      },
+      {
+        week: 14, days: "روز ۱۰۴ تا ۱۱۰", hours: 23,
+        title: "امنیت API: JWT، Permissions نقش‌محور، Throttling و OWASP",
+        tracks: ["django", "devops"],
+        tasks: [
+          { id: "w14-t1", hrs: 6, text: "<code>JWT</code> با <code>djangorestframework-simplejwt</code>: Access/Refresh، Token Rotation، Blacklist و تفاوت با Session Auth" },
+          { id: "w14-t2", hrs: 6, text: "ساخت Custom Permissions: دسترسی نقش‌محور (<code>RBAC</code>) و Object-Level Permission (ایزوله‌سازی کامل هر Organization)" },
+          { id: "w14-t3", hrs: 5, text: "محدودسازی نرخ درخواست (<code>Throttling</code> روی Redis)، تنظیم دقیق <code>CORS</code> و هدرهای امنیتی" },
+          { id: "w14-t4", hrs: 6, text: "مرور عملی <code>OWASP API Security Top 10</code> (جلوگیری از BOLA/IDOR، Mass Assignment، نشت داده حساس)" }
+        ],
+        deliverable: "سیستم Auth و Authorization امن روی <code>TaskFlow Pro</code> به‌طوری که هیچ کاربری نتواند به تسک تیم دیگر دسترسی یابد",
+        mastery: "شبیه‌سازی یک حمله IDOR در تست خودکار و اثبات اینکه API کد ۴۰۳ یا ۴۰۴ برمی‌گرداند."
+      },
+      {
+        week: 15, days: "روز ۱۱۱ تا ۱۱۷", hours: 22,
+        title: "Pagination، Filtering، Swagger و تست کامل API",
+        tracks: ["django"],
+        tasks: [
+          { id: "w15-t1", hrs: 5, text: "<code>Pagination</code> (مقایسه PageNumber و Cursor Pagination و چرایی برتری Cursor در جداول میلیونی)" },
+          { id: "w15-t2", hrs: 5, text: "<code>Filtering</code>، <code>Search</code> و <code>Ordering</code> پیشرفته با <code>django-filter</code> و ایندکس‌گذاری ستون‌های فیلتر" },
+          { id: "w15-t3", hrs: 5, text: "مستندسازی کامل OpenAPI 3 و Swagger UI با <code>drf-spectacular</code> (مثال‌ها، اسکیماهای خطا و Auth)" },
+          { id: "w15-t4", hrs: 7, text: "نوشتن تست‌های کامل API با <code>APITestCase / APIClient</code> (سناریوهای مجاز، غیرمجاز، ولیدیشن و تعداد کوئری‌ها)" }
+        ],
+        deliverable: "مستندات زنده Swagger با همه Endpointها + مجموعه تست کامل DRF با پوشش بالای ۷۰٪",
+        mastery: "نوشتن یک FilterSet سفارشی و تست خودکار Cursor Pagination و خطای ۴۰۱/۴۰۳ بدون کپی کردن کد."
+      },
+      {
+        week: 16, days: "روز ۱۱۸ تا ۱۲۴", hours: 23,
+        title: "پروژه شاخص ۱ (فاز هسته): تکمیل کامل بک‌اند TaskFlow Pro",
+        tracks: ["project", "django", "db"],
+        tasks: [
+          { id: "w16-t1", hrs: 6, text: "طراحی و پیاده‌سازی ماژول‌های Multi-Tenant: دعوت اعضا، نقش‌ها، تاریخچه تغییرات (Audit Log) و فیلتر پیشرفته" },
+          { id: "w16-t2", hrs: 6, text: "اتصال کش Redis برای داشبورد آماری و لیست پروژه‌ها + استراتژی پاک‌سازی کش هنگام آپدیت" },
+          { id: "w16-t3", hrs: 5, text: "پیاده‌سازی آپلود ایمن پیوست‌ها (بررسی سایز/MIME و نام فایل امن) و Export گزارش CSV" },
+          { id: "w16-t4", hrs: 6, text: "بازبینی کد کل پروژه (حذف کدهای اضافه، بررسی N+1 با <code>assertNumQueries</code>، رساندن تست‌ها به +۷۵٪)" }
+        ],
+        deliverable: "بک‌اند کامل <code>TaskFlow Pro</code> روی GitHub آماده Dockerize شدن و اضافه کردن Celery در ماه ۵",
+        mastery: "بتوانی معماری پروژه، چیدمان فایل‌ها و تصمیمات امنیتی/دیتابیسی را در یک ارائه ۵ دقیقه‌ای فنی دفاع کنی."
+      }
+    ]
+  },
+  {
+    month: 5,
+    title: "ماه ۵: مهندسی Production — Docker، Celery، RabbitMQ، CI/CD و VPS",
+    days: "روز ۱۲۵ تا ۱۵۲",
+    goal: "بستن بزرگ‌ترین شکاف بین رودمپ قبلی و آگهی‌های واقعی تهران (Docker: ۳۹٪، CI/CD: ۳۵٪، Celery/RabbitMQ: ۲۱٪، Linux: ۱۹٪).",
+    weeks: [
+      {
+        week: 17, days: "روز ۱۲۵ تا ۱۳۱", hours: 22,
+        title: "Docker و Docker Compose حرفه‌ای",
+        tracks: ["devops"],
+        tasks: [
+          { id: "w17-t1", hrs: 6, text: "مفاهیم Image، Container، Layer Caching، Volume، Network و نوشتن <code>.dockerignore</code> استاندارد" },
+          { id: "w17-t2", hrs: 6, text: "نوشتن <code>Dockerfile</code> چندمرحله‌ای (Multi-stage) امن با کاربر غیر-root و <code>uv</code>/<code>slim</code> image" },
+          { id: "w17-t3", hrs: 6, text: "ساخت <code>docker-compose.yml</code> برای توسعه و پروداکشن: <code>Django + Gunicorn + Postgres + Redis</code> با <code>healthcheck</code>" },
+          { id: "w17-t4", hrs: 4, text: "تست اجرای کل پروژه از صفر روی یک سیستم تمیز تنها با یک دستور <code>docker compose up --build</code>" }
+        ],
+        deliverable: "<code>TaskFlow Pro</code> کاملاً Dockerize شده با Image سبک و Healthcheck فعال",
+        mastery: "توضیح تفاوت CMD vs ENTRYPOINT، COPY vs ADD و دلیل ساخت کاربر non-root در Dockerfile."
+      },
+      {
+        week: 18, days: "روز ۱۳۲ تا ۱۳۸", hours: 22,
+        title: "پردازش پس‌زمینه و صف پیام: Celery + Redis / RabbitMQ",
+        tracks: ["devops", "django"],
+        tasks: [
+          { id: "w18-t1", hrs: 6, text: "مفهوم Message Broker و Async Workers: راه‌اندازی <code>Celery</code> در Django با Redis و شناخت تفاوت با <code>RabbitMQ</code>" },
+          { id: "w18-t2", hrs: 6, text: "الگوهای Production: <code>Retry</code> با Exponential Backoff، <code>Idempotency</code>، <code>Dead-Letter</code> و جلوگیری از Race Condition" },
+          { id: "w18-t3", hrs: 5, text: "تسک‌های زمان‌بندی‌شده با <code>Celery Beat</code> (یادآوری ددلاین تسک‌ها و گزارش هفتگی) + مانیتورینگ با <code>Flower</code>" },
+          { id: "w18-t4", hrs: 5, text: "اتصال سرویس Worker به <code>docker-compose.yml</code> و نوشتن تست برای تسک‌های Celery" }
+        ],
+        deliverable: "سیستم کامل ارسال اعلان و ساخت گزارش سنگین در پس‌زمینه داخل <code>TaskFlow Pro</code> به همراه Flower",
+        mastery: "توضیح اینکه چرا یک تسک Celery باید Idempotent باشد و اگر دیتابیس هنوز commit نشده بود (<code>on_commit</code>) چه باگی رخ می‌دهد."
+      },
+      {
+        week: 19, days: "روز ۱۳۹ تا ۱۴۵", hours: 22,
+        title: "CI/CD با GitHub Actions + Logging و Sentry",
+        tracks: ["devops"],
+        tasks: [
+          { id: "w19-t1", hrs: 7, text: "نوشتن Workflow در <code>GitHub Actions</code>: نصب وابستگی‌ها، لینت با <code>ruff</code>، چک <code>mypy</code> و اجرای <code>pytest</code> با سرویس Postgres و Redis" },
+          { id: "w19-t2", hrs: 5, text: "بیلد و Push خودکار Docker Image به GHCR / Docker Hub هنگام مرج شدن به شاخه <code>main</code>" },
+          { id: "w19-t3", hrs: 5, text: "Logging ساختاریافته (<code>JSON logs</code> + <code>structlog</code>)، Request Correlation ID و Endpointهای <code>/health/live</code> و <code>/health/ready</code>" },
+          { id: "w19-t4", hrs: 5, text: "اتصال ابزار ردیابی خطا <code>Sentry</code> و آشنایی با مفاهیم اولیه Metrics / Prometheus" }
+        ],
+        deliverable: "Pipeline کاملاً سبز CI در GitHub روی <code>TaskFlow Pro</code> + لاگ JSON و Healthcheck استاندارد",
+        mastery: "ساخت یک PR عمداً معیوب و مشاهده اینکه CI جلوی مرج شدن آن را قبل از بررسی انسانی می‌گیرد."
+      },
+      {
+        week: 20, days: "روز ۱۴۶ تا ۱۵۲", hours: 22,
+        title: "دیپلوی واقعی Production روی VPS لینوکس + انتشار پروژه شاخص ۱",
+        tracks: ["devops", "project"],
+        tasks: [
+          { id: "w20-t1", hrs: 7, text: "آماده‌سازی VPS اوبونتو (SSH Key، غیرفعال‌سازی Root Login، فایروال <code>ufw</code>، <code>fail2ban</code>) و نصب Docker" },
+          { id: "w20-t2", hrs: 6, text: "راه‌اندازی <strong>Nginx Reverse Proxy</strong> جلوی Gunicorn، سرو Static/Media، فشرده‌سازی و SSL خودکار با <code>Certbot</code>" },
+          { id: "w20-t3", hrs: 4, text: "تنظیم بکاپ خودکار روزانه PostgreSQL (<code>pg_dump</code> + cron) و تست بازیابی آن (Restore)" },
+          { id: "w20-t4", hrs: 5, text: "نگارش <code>README.md</code> حرفه‌ای انگلیسی برای <code>TaskFlow Pro</code> همراه با نمودار معماری، لینک زنده و Swagger" }
+        ],
+        deliverable: "پروژه شاخص ۱ (<code>TaskFlow Pro</code>) آنلاین، امن، دارای CI/CD و آماده نمایش در رزومه و لینکدین",
+        mastery: "انجام کامل یک بازیابی دیتابیس از فایل بکاپ و توضیح جریان HTTPS از مرورگر تا کانتینر Django."
+      }
+    ]
+  },
+  {
+    month: 6,
+    title: "ماه ۶: FastAPI مدرن، Async Backend و WebSockets + پروژه شاخص ۲",
+    days: "روز ۱۵۳ تا ۱۸۰",
+    goal: "تسلط بر دومین فریم‌ورک کلیدی بازار پایتون ایران (FastAPI برای APIهای پرسرعت، میکروسرویس و AI/LLM).",
+    weeks: [
+      {
+        week: 21, days: "روز ۱۵۳ تا ۱۵۹", hours: 22,
+        title: "FastAPI و Pydantic v2 عمیق",
+        tracks: ["fastapi"],
+        tasks: [
+          { id: "w21-t1", hrs: 6, text: "مبانی FastAPI (مبتنی بر Starlette و ASGI): Path/Query/Body، Status Codeها، <code>Uvicorn</code> و Lifespan Events" },
+          { id: "w21-t2", hrs: 7, text: "<code>Pydantic v2</code> پیشرفته: <code>field_validator</code>، <code>model_validator</code>، <code>pydantic-settings</code>، Serialization سریع و Custom Types" },
+          { id: "w21-t3", hrs: 5, text: "معماری <code>Dependency Injection (Depends)</code> برای احراز هویت، دیتابیس، pagination و سرویس‌ها" },
+          { id: "w21-t4", hrs: 4, text: "Middlewareها، Exception Handlerهای سفارشی و بهینه‌سازی مستندات OpenAPI خودکار" }
+        ],
+        deliverable: "ساختار ماژولار یک سرویس FastAPI مدرن با <code>pydantic-settings</code> و تزریق وابستگی تمیز",
+        mastery: "توضیح دقیق تفاوت WSGI (Django سنتی/Gunicorn) و ASGI (FastAPI/Uvicorn) و زمان مناسب استفاده از هرکدام."
+      },
+      {
+        week: 22, days: "روز ۱۶۰ تا ۱۶۶", hours: 22,
+        title: "استک کاملاً Async: SQLAlchemy 2.0 + asyncpg + تست ناهمزمان",
+        tracks: ["fastapi", "db"],
+        tasks: [
+          { id: "w22-t1", hrs: 7, text: "راه‌اندازی <code>SQLAlchemy 2.0 Async</code> با <code>asyncpg</code>، <code>AsyncSession</code> و <code>Alembic</code> ناهمزمان (و شناخت خطای MissingGreenlet)" },
+          { id: "w22-t2", hrs: 5, text: "احراز هویت <code>OAuth2 / JWT</code> امن (<code>pwdlib</code> / <code>argon2</code> یا <code>bcrypt</code>) و کنترل دسترسی مبتنی بر Dependency" },
+          { id: "w22-t3", hrs: 5, text: "تماس‌های HTTP خروجی ناهمزمان با <code>httpx.AsyncClient</code> و مدیریت Retry/Circuit Breaker ساده" },
+          { id: "w22-t4", hrs: 5, text: "نوشتن تست‌های کاملاً Async با <code>pytest-asyncio</code>، <code>httpx.AsyncClient</code> و override کردن <code>Depends</code>" }
+        ],
+        deliverable: "API ناهمزمان کامل CRUD + Auth با دیتابیس Postgres و مجموعه تست‌های سبز <code>pytest-asyncio</code>",
+        mastery: "کشف و رفع یک Blocking Call خطرناک داخل یک مسیر <code>async def</code> (مثلاً استفاده اشتباه از <code>requests</code> یا <code>time.sleep</code>)."
+      },
+      {
+        week: 23, days: "روز ۱۶۷ تا ۱۷۳", hours: 22,
+        title: "الگوهای Real-Time: WebSockets، SSE و Redis Pub/Sub",
+        tracks: ["fastapi", "devops"],
+        tasks: [
+          { id: "w23-t1", hrs: 6, text: "پیاده‌سازی <code>WebSockets</code> با مدیریت اتصال‌ها، Auth در Handshake، Heartbeat و پاک‌سازی اتصال‌های قطع‌شده" },
+          { id: "w23-t2", hrs: 5, text: "<code>Server-Sent Events (SSE)</code> و Streaming پاسخ‌ها (مبنای حیاتی پاسخ‌دهی زنده LLMها در ماه ۸)" },
+          { id: "w23-t3", hrs: 6, text: "اتصال چند Worker با <code>Redis Pub/Sub</code> و مقایسه <code>BackgroundTasks</code> FastAPI با Celery / ARQ" },
+          { id: "w23-t4", hrs: 5, text: "نوشتن مقایسه معماری: چه زمانی از Django+DRF استفاده کنیم و چه زمانی از FastAPI؟ (مرتبط با سوالات پرتکرار مصاحبه)" }
+        ],
+        deliverable: "دموی واقعی چت/نوتیفیکیشن زنده بین چند تب مرورگر متصل به Redis Pub/Sub",
+        mastery: "توضیح دلیل برتری SSE نسبت به WebSocket برای استریم‌کردن یک‌طرفه خروجی مدل‌های هوش مصنوعی."
+      },
+      {
+        week: 24, days: "روز ۱۷۴ تا ۱۸۰", hours: 22,
+        title: "پروژه شاخص ۲: ساخت، تست و دیپلوی سرویس Real-Time FastAPI",
+        tracks: ["project", "fastapi", "devops"],
+        tasks: [
+          { id: "w24-t1", hrs: 7, text: "پیاده‌سازی کامل سیستم دریافت رویداد (Webhook / API) و اعلان زنده با WebSocket و SSE + تاریخچه در Postgres" },
+          { id: "w24-t2", hrs: 5, text: "افزودن Rate Limiting با Redis (Sliding Window)، Structured Logging و تست‌های کامل" },
+          { id: "w24-t3", hrs: 5, text: "Docker Compose + GitHub Actions CI + بنچمارک ساده بارگذاری با <code>locust</code> یا <code>k6</code>" },
+          { id: "w24-t4", hrs: 5, text: "دیپلوی زنده پروژه شاخص ۲ و نگارش README انگلیسی همراه با دیاگرام جریان داده" }
+        ],
+        deliverable: "پروژه شاخص ۲ (FastAPI Async + Real-Time) منتشر‌شده روی GitHub و سرور زنده",
+        mastery: "قرائت و تفسیر متریک‌های Latency (p50/p95/p99) و Throughput روی API خودت."
+      }
+    ]
+  },
+  {
+    month: 7,
+    title: "ماه ۷: مبانی کاربردی Data و Machine Learning برای مهندس بک‌اند",
+    days: "روز ۱۸۱ تا ۲۰۸",
+    goal: "درک عملی و مهندسی داده، ML و Transformers برای کار با تیم‌های AI و سرو کردن مدل‌ها در FastAPI (بدون غرق‌شدن در ریاضیات محض).",
+    weeks: [
+      {
+        week: 25, days: "روز ۱۸۱ تا ۱۸۷", hours: 21,
+        title: "NumPy و Pandas کاربردی روی داده‌های واقعی",
+        tracks: ["ai", "db"],
+        tasks: [
+          { id: "w25-t1", hrs: 5, text: "<code>NumPy</code>: آرایه‌ها، Broadcasting، محاسبات برداری، ضرب ماتریسی و آشنایی شهودی با Cosine Similarity" },
+          { id: "w25-t2", hrs: 7, text: "<code>Pandas</code>: خواندن CSV/JSON/Parquet، پاک‌سازی داده (Missing Values، Types، Duplicates)، <code>groupby</code> و <code>merge</code>" },
+          { id: "w25-t3", hrs: 5, text: "اتصال Pandas به PostgreSQL و درک تفاوت زمان پردازش داده در SQL در برابر Pandas" },
+          { id: "w25-t4", hrs: 4, text: "تمرین عملی روی یک دیتاست واقعی بازار کار یا فروش (تحلیل اکتشافی و ساخت دیتای تمیز)" }
+        ],
+        deliverable: "نوت‌بوک و اسکریپت ETL تمیز که دیتا را از CSV می‌خواند، پاک‌سازی می‌کند و در Postgres می‌ریزد",
+        mastery: "محاسبه Cosine Similarity بین دو بردار با NumPy و توضیح کاربرد مستقیم آن در جستجوی معنایی و RAG."
+      },
+      {
+        week: 26, days: "روز ۱۸۸ تا ۱۹۴", hours: 21,
+        title: "مبانی Machine Learning و ساخت Pipeline با scikit-learn",
+        tracks: ["ai"],
+        tasks: [
+          { id: "w26-t1", hrs: 6, text: "مفاهیم بنیادین: Supervised vs Unsupervised، <code>Train / Validation / Test</code>، Overfitting و Data Leakage" },
+          { id: "w26-t2", hrs: 6, text: "الگوریتم‌های پرکاربرد: Logistic/Linear Regression، Random Forest، Gradient Boosting و K-Means" },
+          { id: "w26-t3", hrs: 5, text: "معیارهای ارزیابی واقعی: <code>Precision</code>، <code>Recall</code>، <code>F1</code>، <code>ROC-AUC</code>، <code>RMSE</code> و ماتریس درهم‌ریختگی" },
+          { id: "w26-t4", hrs: 4, text: "ساخت <code>scikit-learn Pipeline</code> و ذخیره مدل با <code>joblib</code> (مثلاً تشخیص اسپم یا پیش‌بینی ریزش کاربر)" }
+        ],
+        deliverable: "یک مدل طبقه‌بندی آموزش‌دیده و ارزیابی‌شده همراه با فایل Pipeline قابل بارگذاری در بک‌اند",
+        mastery: "توضیح اینکه چرا در دیتاست نامتوازن (مثلاً ۱٪ تقلب) معیار Accuracy کاملاً گمراه‌کننده است."
+      },
+      {
+        week: 27, days: "روز ۱۹۵ تا ۲۰۱", hours: 21,
+        title: "درک مهندسی Deep Learning، Transformers و مدل‌های فارسی/انگلیسی",
+        tracks: ["ai"],
+        tasks: [
+          { id: "w27-t1", hrs: 6, text: "مبانی عملی <code>PyTorch</code>: Tensorها، GPU/CPU، یک شبکه عصبی ساده و مفهوم Embedding Layer" },
+          { id: "w27-t2", hrs: 5, text: "درک مهندسی معماری <code>Transformer</code>: Tokenization (چرا متن فارسی توکن بیشتری مصرف می‌کند!)، Attention و Context Window" },
+          { id: "w27-t3", hrs: 6, text: "کار با <code>HuggingFace</code> (<code>transformers</code> و <code>sentence-transformers</code>) برای تولید Embedding متن فارسی و انگلیسی" },
+          { id: "w27-t4", hrs: 4, text: "آزمایش مقایسه دقت ۲ مدل Embedding چندزبانه روی ۱۰ جستجوی واقعی فارسی" }
+        ],
+        deliverable: "اسکریپت مقایسه Semantic Search فارسی با <code>sentence-transformers</code> و گزارش سرعت/دقت",
+        mastery: "توضیح واضح اینکه Embedding چیست و چطور جستجوی معنایی با جستجوی کلیدواژه‌ای (BM25) متفاوت است."
+      },
+      {
+        week: 28, days: "روز ۲۰۲ تا ۲۰۸", hours: 21,
+        title: "سرو کردن مدل‌های ML در بک‌اند (MLOps پایه)",
+        tracks: ["ai", "fastapi", "devops"],
+        tasks: [
+          { id: "w28-t1", hrs: 6, text: "سرو کردن مدل <code>scikit-learn</code> هفته ۲۶ در <code>FastAPI</code> (بارگذاری مدل در Lifespan، نه در هر Request!)" },
+          { id: "w28-t2", hrs: 5, text: "مدیریت مدل‌های CPU-bound در API ناهمزمان (<code>asyncio.to_thread</code> یا Worker مجزا) + کش خروجی در Redis" },
+          { id: "w28-t3", hrs: 5, text: "Dockerize کردن سرویس ML، نسخه‌بندی مدل و Endpoint بررسی سلامت + متریک تاخیر Inference" },
+          { id: "w28-t4", hrs: 5, text: "مرور جامع ماه ۷ و آماده‌سازی کامل برای ورود به LLM، RAG و AI Agents" }
+        ],
+        deliverable: "یک میکروسرویس Dockerized برای سرو مدل ML با FastAPI، کش Redis و تست API",
+        mastery: "توضیح دلیل فنی اینکه چرا لود کردن مدل داخل endpoint یا اجرای sync inference باعث قفل شدن Event Loop می‌شود."
+      }
+    ]
+  },
+  {
+    month: 8,
+    title: "ماه ۸: مهندسی هوش مصنوعی کاربردی (LLM، RAG، Vector DB و AI Agents)",
+    days: "روز ۲۰۹ تا ۲۳۶",
+    goal: "کسب مهارتی که در دی ۱۴۰۵ هم در تهران و هم در شرکت‌های دانش‌بنیان شیراز بیشترین رشد استخدامی و حقوقی را دارد.",
+    weeks: [
+      {
+        week: 29, days: "روز ۲۰۹ تا ۲۱۵", hours: 23,
+        title: "کار مهندسی با LLM APIها و مدل‌های لوکال (Ollama)",
+        tracks: ["ai", "fastapi"],
+        tasks: [
+          { id: "w29-t1", hrs: 6, text: "کار استاندارد با SDKهای <code>OpenAI</code> / <code>Gemini</code> / <code>OpenRouter</code> + اجرای مدل لوکال با <code>Ollama</code>" },
+          { id: "w29-t2", hrs: 6, text: "<strong>Structured Outputs</strong> با <code>Pydantic v2</code> (تضمین خروجی JSON معتبر بدون خطای پارس)" },
+          { id: "w29-t3", hrs: 6, text: "پاسخ‌دهی <strong>Streaming</strong> در FastAPI با <code>SSE</code> و مدیریت همزمانی، Retry، Timeout و Fallback بین مدل‌ها" },
+          { id: "w29-t4", hrs: 5, text: "مدیریت هزینه و مصرف توکن، Prompt Versioning و کش کردن پاسخ‌های تکراری در Redis" }
+        ],
+        deliverable: "ماژول LLM Gateway تمیز در FastAPI با پشتیبانی از Streaming SSE، خروجی Pydantic، Fallback و ثبت هزینه توکن",
+        mastery: "پیاده‌سازی یک Endpoint که خروجی ساختاریافته JSON می‌گیرد و در صورت خطای شبکه/سهمیه به‌صورت خودکار به مدل پشتیبان سوییچ می‌کند."
+      },
+      {
+        week: 30, days: "روز ۲۱۶ تا ۲۲۲", hours: 24,
+        title: "Embeddings، Vector DB و RAG حرفه‌ای (بهینه برای فارسی)",
+        tracks: ["ai", "db"],
+        tasks: [
+          { id: "w30-t1", hrs: 6, text: "راه‌اندازی <code>PostgreSQL + pgvector</code> (ایندکس <code>HNSW</code>) و آشنایی مقایسه‌ای با <code>Qdrant</code>" },
+          { id: "w30-t2", hrs: 6, text: "استخراج متن از PDF/Markdown/HTML، نرمال‌سازی متن فارسی (ی/ک/نیم‌فاصله) و استراتژی‌های <code>Chunking</code> (Fixed / Semantic / Overlap)" },
+          { id: "w30-t3", hrs: 7, text: "<strong>Hybrid Search</strong>: ترکیب جستجوی کلیدواژه‌ای (Postgres FTS / BM25) با Vector Search (<code>RRF</code>) + مرحله <code>Reranking</code>" },
+          { id: "w30-t4", hrs: 5, text: "طراحی Prompt دقیق با اجبار به <strong>ارجاع منبع (Citation)</strong> و گفتن «اطلاعی ندارم» برای کاهش Hallucination" }
+        ],
+        deliverable: "موتور <code>RAG</code> پیشرفته روی <code>pgvector</code> که روی اسناد فارسی/انگلیسی با Citation دقیق پاسخ می‌دهد",
+        mastery: "اثبات عملی روی ۵ سوال چالشی که چرا Hybrid Search + Reranking خروجی بهتری از جستجوی برداری ساده می‌دهد."
+      },
+      {
+        week: 31, days: "روز ۲۲۳ تا ۲۲۹", hours: 24,
+        title: "AI Agents، Tool Calling، امنیت و ارزیابی (Eval)",
+        tracks: ["ai"],
+        tasks: [
+          { id: "w31-t1", hrs: 7, text: "<code>Tool / Function Calling</code> با SDK مستقیم و ساخت جریان کار مطمئن با <code>LangGraph</code> (چرخه State و Graph)" },
+          { id: "w31-t2", hrs: 5, text: "مدیریت حافظه مکالمه (Short-term در Redis و Long-term در Postgres) و خلاصه‌سازی خودکار تاریخچه چت" },
+          { id: "w31-t3", hrs: 6, text: "امنیت سیستم‌های AI: دفاع در برابر <code>Prompt Injection</code>، محدودسازی ابزارها (Least Privilege)، Guardrails ورودی/خروجی" },
+          { id: "w31-t4", hrs: 6, text: "<strong>ارزیابی علمی (Eval)</strong>: ساخت دیتاست ۲۰–۳۰ سوال طلایی و سنجش Retrieval Recall، Faithfulness و تاخیر" }
+        ],
+        deliverable: "یک AI Agent چندابزاره (جستجوی سند + کوئری امن دیتابیس/API) همراه با اسکریپت Eval خودکار",
+        mastery: "توضیح دقیق اینکه چه زمانی باید از Workflow ثابت استفاده کرد و چه زمانی یک Agent واقعی توجیه فنی دارد."
+      },
+      {
+        week: 32, days: "روز ۲۳۰ تا ۲۳۶", hours: 23,
+        title: "شروع پروژه شاخص ۳ (Capstone): هسته دستیار هوشمند دانش سازمانی",
+        tracks: ["project", "ai", "fastapi"],
+        tasks: [
+          { id: "w32-t1", hrs: 5, text: "طراحی معماری کامل: Multi-user Auth (JWT)، مدیریت فضاهای کاری (Workspace) و ایزوله‌سازی بردارها به ازای هر کاربر/تیم" },
+          { id: "w32-t2", hrs: 7, text: "پیاده‌سازی آپلود و Pipeline پردازش ناهمزمان اسناد PDF/DOCX با <code>Celery</code> + ذخیره Metadata و Embeddingها در <code>pgvector</code>" },
+          { id: "w32-t3", hrs: 6, text: "اتصال موتور <code>Hybrid Search + Reranking</code> به Endpoint چت <code>SSE Streaming</code> با ارجاع صفحه و سند" },
+          { id: "w32-t4", hrs: 5, text: "اتصال Tool-Calling Agent (خلاصه‌سازی، مقایسه دو سند و جستجوی متمرکز) + ذخیره تاریخچه و مصرف توکن" }
+        ],
+        deliverable: "نسخه کامل و قابل اجرای لوکال پروژه شاخص ۳ با Docker Compose (FastAPI + pgvector + Celery + Redis)",
+        mastery: "تضمین اینکه کاربر A به هیچ وجه نتواند در جستجوی برداری (Vector Search) تکه‌ای از اسناد خصوصی کاربر B را بازیابی کند."
+      }
+    ]
+  },
+  {
+    month: 9,
+    title: "ماه ۹: تکمیل Capstone، DSA، سیستم دیزاین و استخدام (تهران + شیراز + دورکاری)",
+    days: "روز ۲۳۷ تا ۲۷۰",
+    goal: "نهایی‌کردن پورتفولیو در سطح شرکت‌های رده‌بالا، قبولی در مصاحبه‌های الگوریتمی و سیستمی، و شروع ارسال هدفمند رزومه.",
+    weeks: [
+      {
+        week: 33, days: "روز ۲۳۷ تا ۲۴۳", hours: 22,
+        title: "تکمیل، ارزیابی (Eval)، امن‌سازی و دیپلوی زنده Capstone",
+        tracks: ["project", "ai", "devops"],
+        tasks: [
+          { id: "w33-t1", hrs: 6, text: "اجرای Eval Suite روی پروژه شاخص ۳، بهینه‌سازی Chunking/Prompt و ثبت جدول نتایج واقعی قبل و بعد" },
+          { id: "w33-t2", hrs: 5, text: "تکمیل تست‌های خودکار، CI با GitHub Actions، Rate Limiting و کنترل هزینه توکن برای هر کاربر" },
+          { id: "w33-t3", hrs: 6, text: "دیپلوی زنده پروژه شاخص ۳ (با UI ساده HTML/JS یا Streamlit/React سبک برای دمو جذاب در مصاحبه)" },
+          { id: "w33-t4", hrs: 5, text: "ساخت <code>README.md</code> استاندارد با نمودار معماری، شرح تصمیمات فنی و ضبط یک ویدیوی دمو ۲ دقیقه‌ای" }
+        ],
+        deliverable: "پروژه شاخص ۳ (Capstone AI/RAG) آنلاین، مستندسازی‌شده و آماده نمایش در بالای رزومه",
+        mastery: "توضیح دقیق گلوگاه‌های سرعت و هزینه در سیستم RAG خودت و دو راه‌حل واقعی برای مقیاس‌پذیری آن."
+      },
+      {
+        week: 34, days: "روز ۲۴۴ تا ۲۵۰", hours: 20,
+        title: "ساختمان داده و الگوریتم (DSA) برای مصاحبه‌های ایران",
+        tracks: ["career", "python"],
+        tasks: [
+          { id: "w34-t1", hrs: 5, text: "تحلیل پیچیدگی زمانی/مکانی (<code>Big-O</code>)، آرایه‌ها، <code>HashMap/Set</code>، <code>Two Pointers</code> و <code>Sliding Window</code>" },
+          { id: "w34-t2", hrs: 5, text: "<code>Stack/Queue</code>، <code>Linked List</code>، جستجوی دودویی (<code>Binary Search</code>) و <code>Heap</code>" },
+          { id: "w34-t3", hrs: 6, text: "درخت‌ها و گراف‌ها (<code>BFS</code>، <code>DFS</code>)، مبانی <code>Recursion</code> و <code>Dynamic Programming</code> پایه" },
+          { id: "w34-t4", hrs: 4, text: "حل هدفمند ۴۰ تا ۶۰ مسئله منتخب (Easy + Medium) در <code>Quera</code> و <code>LeetCode</code> با تایمر" }
+        ],
+        deliverable: "ریپوی <code>dsa-python-notes</code> شامل راه‌حل تمیز و تحلیل Big-O برای حداقل ۴۰ مسئله استاندارد",
+        mastery: "حل یک مسئله Medium (مثل Sliding Window یا BFS) در کمتر از ۳۰ دقیقه با توضیح شفاهی روند فکر."
+      },
+      {
+        week: 35, days: "روز ۲۵۱ تا ۲۵۷", hours: 18,
+        title: "Backend System Design کاربردی و مرور سوالات مصاحبه",
+        tracks: ["career", "devops", "db"],
+        tasks: [
+          { id: "w35-t1", hrs: 6, text: "اصول System Design: Load Balancing، Caching، Database Indexing/Replication/Sharding، Message Queues و Idempotency" },
+          { id: "w35-t2", hrs: 6, text: "طراحی ۴ سناریوی واقعی روی کاغذ/Excalidraw: <code>Rate Limiter</code>، <code>URL Shortener</code>، سیستم اعلان انبوه و <code>RAG Scale</code>" },
+          { id: "w35-t3", hrs: 6, text: "مرور عمیق ۵۰ سوال پرتکرار مصاحبه ایران: Python Internals (GIL, GC)، Django ORM، FastAPI Async، SQL، Docker و Redis" }
+        ],
+        deliverable: "۴ سند/نمودار System Design و چک‌لیست پاسخ‌های آماده برای سوالات مصاحبه بک‌اند ایران",
+        mastery: "اجرای یک طراحی سیستم ۳۰ دقیقه‌ای از صفر (نیازمندی → اسکیما → API → مقیاس‌پذیری → نقاط شکست)."
+      },
+      {
+        week: 36, days: "روز ۲۵۸ تا ۲۷۰", hours: 18,
+        title: "آماده‌سازی کامل استخدام (تهران + شیراز + دورکاری) و شروع ارسال رزومه",
+        tracks: ["career"],
+        tasks: [
+          { id: "w36-t1", hrs: 5, text: "نگارش رزومه دوزبانه ATS-friendly (فارسی + انگلیسی) با تاکید روی اعداد، پروژه‌های دیپلوی‌شده و کلمات کلیدی بازار" },
+          { id: "w36-t2", hrs: 4, text: "آراستن پروفایل <code>GitHub</code> (Pin کردن ۳ پروژه شاخص)، <code>LinkedIn</code>، <code>JobVision</code>، <code>Jobinja</code> و <code>Quera Magnet</code>" },
+          { id: "w36-t3", hrs: 4, text: "فهرست‌برداری هدفمند از ۳۰ شرکت: شرکت‌های <strong>دورکار تهران</strong> + شرکت‌های دانش‌بنیان <strong>شهرک آرین و پارک علم و فناوری فارس (شیراز)</strong>" },
+          { id: "w36-t4", hrs: 5, text: "برگزاری ۲ مصاحبه آزمایشی (Mock Interview)، اصلاح نقاط ضعف و شروع ارسال هدفمند روزانه ۳ تا ۵ رزومه شخصی‌سازی‌شده" }
+        ],
+        deliverable: "رزومه نهایی، پروفایل لینکدین/گیت‌هاب حرفه‌ای و فایل اکسل پیگیری حداقل ۳۰ ارسال رزومه هدفمند",
+        mastery: "داشتن ۳ پروژه زنده قابل نمایش، پاسخ روان به معرفی خود و آمادگی کامل برای تسک‌های عملی و مصاحبه فنی."
+      }
+    ]
+  }
+];
+
+// ----- STATE -----
+let state = {
+  checked: {},
+  pace: 3,
+  collapsedMonths: {},
+  theme: "light",
+  filterMonth: "all",
+  filterTrack: "all",
+  filterStatus: "all",
+  search: ""
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.checked = parsed.checked || {};
+      state.pace = parsed.pace || 3;
+      state.collapsedMonths = parsed.collapsedMonths || {};
+      state.theme = parsed.theme || "light";
+    }
+  } catch (e) {
+    // ignore corrupted storage
+  }
+  document.documentElement.setAttribute("data-theme", state.theme);
+  updateThemeButton();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      checked: state.checked,
+      pace: state.pace,
+      collapsedMonths: state.collapsedMonths,
+      theme: state.theme
+    }));
+  } catch (e) {}
+}
+
+function toFaDigits(v) {
+  return String(v).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function updateThemeButton() {
+  const btn = document.getElementById("btn-theme");
+  btn.textContent = state.theme === "dark" ? "☀️ حالت روشن" : "🌙 حالت تاریک";
+}
+
+// ----- RENDER HELPERS -----
+function trackLabel(key) {
+  const map = {
+    python: "Python / Clean",
+    db: "SQL / Postgres / Redis",
+    django: "Django / DRF",
+    devops: "Docker / DevOps",
+    fastapi: "FastAPI / Async",
+    ai: "AI / ML / LLM",
+    project: "Flagship Project",
+    career: "Interview / Career"
+  };
+  return map[key] || key;
+}
+
+function renderProjects() {
+  const grid = document.getElementById("projects-grid");
+  grid.innerHTML = PROJECTS_DATA.map(p => {
+    const stackHtml = p.stack.map(s => `<span class="stack-chip">${s}</span>`).join("");
+    const dodHtml = p.dod.map(item => {
+      const isDone = !!state.checked[item.id];
+      return `
+        <li class="dod-item ${isDone ? "done" : ""}">
+          <label>
+            <input type="checkbox" data-id="${item.id}" ${isDone ? "checked" : ""}>
+            <span>${item.text}</span>
+          </label>
+        </li>`;
+    }).join("");
+    return `
+      <article class="project-card ${p.cssClass}">
+        <div class="project-head">
+          <h3>${p.title}</h3>
+          <span class="project-when">${p.when}</span>
+        </div>
+        <p class="project-desc">${p.desc}</p>
+        <div class="stack-row">${stackHtml}</div>
+        <ul class="dod-list">${dodHtml}</ul>
+      </article>`;
+  }).join("");
+}
+
+function renderFilterPills() {
+  const mRow = document.getElementById("month-pills");
+  mRow.innerHTML = `<span class="pill-label">ماه:</span>` +
+    `<button class="pill ${state.filterMonth === "all" ? "active" : ""}" data-month="all">همه ماه‌ها</button>` +
+    ROADMAP_DATA.map(m =>
+      `<button class="pill ${state.filterMonth === String(m.month) ? "active" : ""}" data-month="${m.month}">ماه ${toFaDigits(m.month)}</button>`
+    ).join("");
+
+  const tRow = document.getElementById("track-pills");
+  tRow.innerHTML = `<span class="pill-label">مهارت:</span>` +
+    TRACKS.map(t =>
+      `<button class="pill ${state.filterTrack === t.key ? "active" : ""}" data-track="${t.key}">${t.label}</button>`
+    ).join("");
+
+  document.querySelectorAll("#status-pills .status-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.status === state.filterStatus);
+  });
+}
+
+function stripTags(html) {
+  return html.replace(/<[^>]*>/g, " ").toLowerCase();
+}
+
+function isWeekCompleted(w) {
+  return w.tasks.length > 0 && w.tasks.every(t => !!state.checked[t.id]);
+}
+
+function renderCurriculum() {
+  const root = document.getElementById("curriculum-root");
+  const q = state.search.trim().toLowerCase();
+  let visibleWeeks = 0;
+  let html = "";
+
+  for (const m of ROADMAP_DATA) {
+    if (state.filterMonth !== "all" && String(m.month) !== state.filterMonth) continue;
+
+    const filteredWeeks = m.weeks.filter(w => {
+      if (state.filterTrack !== "all" && !w.tracks.includes(state.filterTrack)) return false;
+      const done = isWeekCompleted(w);
+      if (state.filterStatus === "done" && !done) return false;
+      if (state.filterStatus === "todo" && done) return false;
+      if (q) {
+        const hay = [
+          m.title, w.title, w.days, w.deliverable, w.mastery,
+          ...w.tracks, ...w.tasks.map(t => t.text)
+        ].map(stripTags).join(" ");
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filteredWeeks.length === 0) continue;
+    visibleWeeks += filteredWeeks.length;
+
+    const mTotalTasks = m.weeks.reduce((a, w) => a + w.tasks.length, 0);
+    const mDoneTasks = m.weeks.reduce((a, w) => a + w.tasks.filter(t => !!state.checked[t.id]).length, 0);
+    const mTotalHrs = m.weeks.reduce((a, w) => a + w.hours, 0);
+    const mPct = mTotalTasks ? Math.round((mDoneTasks / mTotalTasks) * 100) : 0;
+    const isCollapsed = !!state.collapsedMonths[m.month] && !q;
+
+    const weeksHtml = filteredWeeks.map(w => {
+      const done = isWeekCompleted(w);
+      const tagsHtml = w.tracks.map(tr => `<span class="tag t-${tr}">${trackLabel(tr)}</span>`).join("");
+      const tasksHtml = w.tasks.map(t => {
+        const ck = !!state.checked[t.id];
+        return `
+          <li class="task-item ${ck ? "checked" : ""}">
+            <label>
+              <input type="checkbox" data-id="${t.id}" ${ck ? "checked" : ""}>
+              <span class="task-text">${t.text}</span>
+              <span class="task-hr">${toFaDigits(t.hrs)} ساعت</span>
+            </label>
+          </li>`;
+      }).join("");
+
+      return `
+        <article class="week-card ${done ? "completed" : ""}">
+          <div class="week-top">
+            <div>
+              <span class="week-badge">هفته ${toFaDigits(w.week)}</span>
+              <span class="week-days">${w.days}</span>
+              <h3 class="week-title">${w.title}</h3>
+            </div>
+            <span class="week-hours">${toFaDigits(w.hours)} ساعت</span>
+          </div>
+          <div class="tag-row">${tagsHtml}</div>
+          <ul class="task-list">${tasksHtml}</ul>
+          <div class="week-footer">
+            <div class="wf-line"><strong>خروجی عملی:</strong> ${w.deliverable}</div>
+            <div class="wf-line"><strong>معیار قبولی:</strong> ${w.mastery}</div>
+          </div>
+        </article>`;
+    }).join("");
+
+    html += `
+      <section class="month-card ${isCollapsed ? "collapsed" : ""}" data-month="${m.month}">
+        <div class="month-header" data-toggle-month="${m.month}">
+          <div class="month-header-main">
+            <div class="month-kicker"><span>${m.days}</span> • <span>${toFaDigits(mTotalHrs)} ساعت</span></div>
+            <h2 class="month-title">${m.title}</h2>
+            <div style="font-size:0.83rem; color:var(--text-muted); margin-top:2px;">${m.goal}</div>
+          </div>
+          <div class="month-meta">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="mini-progress"><div class="mini-fill" style="width:${mPct}%"></div></div>
+              <strong style="color:var(--emerald); min-width:34px;">${toFaDigits(mPct)}٪</strong>
+            </div>
+            <span>${toFaDigits(mDoneTasks)} / ${toFaDigits(mTotalTasks)} تسک</span>
+            <span class="month-chevron">▾</span>
+          </div>
+        </div>
+        <div class="weeks-wrap">${weeksHtml}</div>
+      </section>`;
+  }
+
+  document.getElementById("filter-count").textContent = `نمایش ${toFaDigits(visibleWeeks)} از ۳۶ هفته`;
+  root.innerHTML = html || `<div class="empty-state">هیچ هفته‌ای با فیلتر انتخاب‌شده پیدا نشد. عبارت جستجو یا فیلترها را تغییر دهید.</div>`;
+}
+
+function updateDashboard() {
+  let totalTasks = 0, doneTasks = 0;
+  let totalHrs = 0, doneHrs = 0;
+  let totalWeeks = 0, doneWeeks = 0;
+
+  for (const m of ROADMAP_DATA) {
+    for (const w of m.weeks) {
+      totalWeeks++;
+      if (isWeekCompleted(w)) doneWeeks++;
+      for (const t of w.tasks) {
+        totalTasks++;
+        totalHrs += t.hrs;
+        if (state.checked[t.id]) {
+          doneTasks++;
+          doneHrs += t.hrs;
+        }
+      }
+    }
+  }
+
+  let totalDod = 0, doneDod = 0;
+  for (const p of PROJECTS_DATA) {
+    for (const d of p.dod) {
+      totalDod++;
+      if (state.checked[d.id]) doneDod++;
+    }
+  }
+
+  const pct = totalHrs ? Math.round((doneHrs / totalHrs) * 100) : 0;
+  document.getElementById("stat-tasks").textContent = `${toFaDigits(doneTasks)} / ${toFaDigits(totalTasks)}`;
+  document.getElementById("stat-hours").textContent = `${toFaDigits(doneHrs)} / ${toFaDigits(totalHrs)} ساعت`;
+  document.getElementById("stat-weeks").textContent = `${toFaDigits(doneWeeks)} / ${toFaDigits(totalWeeks)} هفته`;
+  document.getElementById("stat-dod").textContent = `${toFaDigits(doneDod)} / ${toFaDigits(totalDod)}`;
+  document.getElementById("overall-fill").style.width = pct + "%";
+  document.getElementById("overall-pct").textContent = toFaDigits(pct) + "٪";
+
+  const remainingHrs = Math.max(0, totalHrs - doneHrs);
+  const weeklyHrs = state.pace * 6;
+  const estWeeks = remainingHrs === 0 ? 0 : Math.ceil(remainingHrs / weeklyHrs);
+  const estMonths = (estWeeks / 4.33).toFixed(1);
+  const estEl = document.getElementById("pace-estimate");
+  if (remainingHrs === 0) {
+    estEl.textContent = "تبریک! کل نقشه راه تکمیل شد 🎉";
+  } else {
+    estEl.textContent = `باقی‌مانده: ~${toFaDigits(estWeeks)} هفته (~${toFaDigits(estMonths)} ماه) | ${toFaDigits(remainingHrs)} ساعت`;
+  }
+
+  document.querySelectorAll(".pace-btn").forEach(btn => {
+    btn.classList.toggle("active", parseFloat(btn.dataset.pace) === state.pace);
+  });
+}
+
+function renderAll() {
+  renderProjects();
+  renderFilterPills();
+  renderCurriculum();
+  updateDashboard();
+}
+
+// ----- EVENTS -----
+document.addEventListener("change", (e) => {
+  if (e.target.matches('input[type="checkbox"][data-id]')) {
+    const id = e.target.dataset.id;
+    state.checked[id] = e.target.checked;
+    if (!e.target.checked) delete state.checked[id];
+    saveState();
+    renderProjects();
+    renderCurriculum();
+    updateDashboard();
+  }
+});
+
+document.addEventListener("click", (e) => {
+  const paceBtn = e.target.closest(".pace-btn");
+  if (paceBtn) {
+    state.pace = parseFloat(paceBtn.dataset.pace);
+    saveState();
+    updateDashboard();
+    return;
+  }
+
+  const mPill = e.target.closest("#month-pills .pill");
+  if (mPill) {
+    state.filterMonth = mPill.dataset.month;
+    renderFilterPills();
+    renderCurriculum();
+    return;
+  }
+
+  const tPill = e.target.closest("#track-pills .pill");
+  if (tPill) {
+    state.filterTrack = tPill.dataset.track;
+    renderFilterPills();
+    renderCurriculum();
+    return;
+  }
+
+  const sPill = e.target.closest("#status-pills .pill");
+  if (sPill) {
+    state.filterStatus = sPill.dataset.status;
+    renderFilterPills();
+    renderCurriculum();
+    return;
+  }
+
+  const mHead = e.target.closest("[data-toggle-month]");
+  if (mHead) {
+    const mNum = mHead.dataset.toggleMonth;
+    state.collapsedMonths[mNum] = !state.collapsedMonths[mNum];
+    saveState();
+    mHead.closest(".month-card").classList.toggle("collapsed", !!state.collapsedMonths[mNum]);
+  }
+});
+
+document.getElementById("search-input").addEventListener("input", (e) => {
+  state.search = e.target.value;
+  renderCurriculum();
+});
+
+document.getElementById("btn-theme").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  updateThemeButton();
+  saveState();
+});
+
+document.getElementById("btn-expand-all").addEventListener("click", () => {
+  state.collapsedMonths = {};
+  saveState();
+  renderCurriculum();
+});
+
+document.getElementById("btn-collapse-all").addEventListener("click", () => {
+  ROADMAP_DATA.forEach(m => state.collapsedMonths[m.month] = true);
+  saveState();
+  renderCurriculum();
+});
+
+document.getElementById("btn-export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({
+    exportedAt: new Date().toISOString(),
+    checked: state.checked,
+    pace: state.pace
+  }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "python-backend-ai-progress.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("فایل پیشرفت با موفقیت ذخیره شد.");
+});
+
+document.getElementById("btn-import").addEventListener("click", () => {
+  document.getElementById("import-file").click();
+});
+
+document.getElementById("import-file").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data && typeof data.checked === "object") {
+        state.checked = data.checked;
+        if (typeof data.pace === "number") state.pace = data.pace;
+        saveState();
+        renderAll();
+        showToast("پیشرفت با موفقیت بازیابی شد.");
+      } else {
+        showToast("ساختار فایل JSON معتبر نیست.");
+      }
+    } catch {
+      showToast("خطا در خواندن فایل JSON.");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("btn-print").addEventListener("click", () => {
+  window.print();
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  if (confirm("آیا مطمئن هستید که می‌خواهید تمام تیک‌ها و پیشرفت ذخیره‌شده را پاک کنید؟")) {
+    state.checked = {};
+    saveState();
+    renderAll();
+    showToast("پیشرفت ریست شد.");
+  }
+});
+
+// ----- INIT -----
+loadState();
+renderAll();
+</script>
+</body>
+</html>
